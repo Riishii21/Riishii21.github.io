@@ -117,81 +117,74 @@
   }
 
   /* ============ HERO ============ */
-  .hero{position:relative;min-height:100vh;overflow:hidden;background:#000;}
+  .hero{position:relative;min-height:100vh;overflow:hidden;background:#000;display:flex;align-items:center;}
   .hero-aura{position:absolute;inset:0;z-index:0;pointer-events:none;
     background:
-      radial-gradient(58% 50% at 16% 80%, rgba(255,42,42,.45), transparent 62%),
-      radial-gradient(42% 42% at 86% 20%, rgba(255,70,70,.24), transparent 66%),
-      radial-gradient(85% 60% at 55% 118%, rgba(255,42,42,.34), transparent 60%);
-    animation:auraDrift 16s ease-in-out infinite alternate;}
-  @keyframes auraDrift{0%{transform:translate3d(0,0,0) scale(1);}100%{transform:translate3d(0,-3%,0) scale(1.07);}}
-  #net{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;}
-  .hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-    background:radial-gradient(120% 75% at 50% -5%,transparent 50%,rgba(0,0,0,.5) 100%),linear-gradient(180deg,rgba(0,0,0,.2) 0%,transparent 26%,transparent 56%,rgba(0,0,0,.82) 100%);}
+      radial-gradient(50% 50% at 22% 42%, rgba(255,255,255,.06), transparent 60%),
+      radial-gradient(46% 46% at 78% 60%, rgba(255,255,255,.045), transparent 65%);
+    animation:auraDrift 18s ease-in-out infinite alternate;}
+  @keyframes auraDrift{0%{transform:translate3d(0,0,0) scale(1);}100%{transform:translate3d(0,-2%,0) scale(1.05);}}
+  .hero-grid-bg{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:34px 34px;
+    -webkit-mask-image:radial-gradient(circle at 50% 45%, #000 0%, transparent 80%);
+    mask-image:radial-gradient(circle at 50% 45%, #000 0%, transparent 80%);}
 
-  .hero-top{position:absolute;top:94px;left:0;width:100%;z-index:4;}
-  .hero-top .wrap2{max-width:var(--maxw);margin:0 auto;padding:0 24px;display:flex;align-items:center;flex-wrap:wrap;gap:11px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.62);}
-  .hero-top .dot-live{width:8px;height:8px;border-radius:50%;background:#35e07f;box-shadow:0 0 10px #35e07f;animation:pulse2 1.5s infinite;}
-  .hero-top .sep{opacity:.4;}
-  .hero-top b{color:rgba(255,255,255,.86);font-weight:500;}
+  .hero-inner{position:relative;z-index:3;width:100%;max-width:var(--maxw);margin:0 auto;
+    padding:120px 24px 96px;display:grid;gap:40px;align-items:center;grid-template-columns:1.02fr 1fr;}
 
-  .hero-content{
-    position:absolute;inset:0;z-index:4;max-width:var(--maxw);margin:0 auto;padding:0 24px 138px;
-    display:flex;flex-direction:row;justify-content:space-between;align-items:flex-end;
-  }
-  .hero-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#ff5a5a;margin-bottom:18px;}
-  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,6.6vw,76px);line-height:1.0;letter-spacing:-.03em;margin:0 0 20px;}
+  .hero-left{display:flex;flex-direction:column;}
+  .h-status{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.6);margin-bottom:22px;flex-wrap:wrap;}
+  .h-status .dot-live{width:8px;height:8px;border-radius:50%;background:#35e07f;box-shadow:0 0 10px #35e07f;animation:pulse2 1.5s infinite;flex-shrink:0;}
+  .h-status b{color:rgba(255,255,255,.4);font-weight:400;}
+
+  .hero-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#a9a9b4;margin-bottom:18px;display:inline-flex;align-items:center;gap:10px;}
+  .hero-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#c8c8d2;box-shadow:0 0 8px rgba(255,255,255,.45);}
+  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,5vw,66px);line-height:1.0;letter-spacing:-.03em;margin:0 0 18px;}
   .hero h1 .grad{
-    background:linear-gradient(100deg,#ffffff 0%,#ff7070 48%,#ff2020 100%);
+    background:linear-gradient(100deg,#ffffff 0%,#d2d2da 52%,#9a9aa6 100%);
     background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;color:transparent;
-    filter:drop-shadow(0 8px 34px rgba(255,42,42,.5));animation:sheen 7s ease-in-out infinite;
-  }
+    filter:drop-shadow(0 8px 28px rgba(255,255,255,.16));animation:sheen 7s ease-in-out infinite;}
   @keyframes sheen{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
-  .hero p.sub{max-width:486px;font-weight:500;font-size:clamp(15px,1.6vw,18px);color:rgba(255,255,255,.9);margin:0 0 30px;line-height:1.55;}
-  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px;}
-  .btn{padding:13px 26px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s,border-color .25s;border:1px solid transparent;}
+  .hero p.sub{max-width:520px;font-weight:500;font-size:clamp(15px,1.5vw,17px);color:rgba(255,255,255,.82);margin:0 0 28px;line-height:1.55;}
+
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;}
+  .btn{padding:13px 26px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s,border-color .25s,color .25s;border:1px solid transparent;text-decoration:none;display:inline-flex;align-items:center;gap:9px;}
   .btn-solid{background:#fff;color:#000;}
   .btn-solid:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,255,255,.2);}
-  .btn-glass{background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.7);color:#fff;backdrop-filter:blur(8px);}
-  .btn-glass:hover{transform:translateY(-2px);background:rgba(255,42,42,.18);border-color:var(--red);box-shadow:0 10px 30px rgba(255,42,42,.25);}
+  .btn-glass{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.3);color:#fff;}
+  .btn-glass:hover{transform:translateY(-2px);background:rgba(255,255,255,.12);border-color:#fff;box-shadow:0 10px 30px rgba(255,255,255,.12);}
+  .btn-demo{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.3);color:#fff;}
+  .btn-demo:hover{transform:translateY(-2px);background:rgba(255,255,255,.12);border-color:#fff;color:#fff;}
+  .btn-demo .pl{width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;}
 
-  .hero-stats{display:flex;gap:38px;flex-wrap:wrap;}
+  .hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:32px;}
   .hero-stats > div{display:flex;flex-direction:column;gap:4px;}
-  .hero-stats b{font-family:var(--display);font-weight:700;font-size:23px;color:#fff;letter-spacing:-.01em;}
-  .hero-stats b em{font-style:normal;color:#ff4d4d;}
-  .hero-stats span{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:rgba(255,255,255,.55);text-transform:uppercase;}
+  .hero-stats b{font-family:var(--display);font-weight:700;font-size:21px;color:#fff;letter-spacing:-.01em;}
+  .hero-stats b em{font-style:normal;color:#ffffff;}
+  .hero-stats span{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:rgba(255,255,255,.5);text-transform:uppercase;}
 
-  .hero-demo{display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer;text-align:center;flex-shrink:0;}
-  .demo-orb{
-    width:84px;height:84px;border-radius:50%;
-    border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);backdrop-filter:blur(8px);
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 0 30px rgba(255,42,42,.18);transition:transform .5s,background .5s,box-shadow .5s;position:relative;
-  }
-  .demo-orb::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(255,42,42,.55);animation:ping 2.6s ease-out infinite;}
-  .hero-demo:hover .demo-orb{transform:scale(1.08);background:var(--red);box-shadow:0 0 50px rgba(255,42,42,.6);}
-  .demo-orb svg{width:30px;height:30px;fill:#fff;margin-left:3px;}
-  .demo-label{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.8);}
-  @keyframes ping{0%{transform:scale(1);opacity:.7;}80%,100%{transform:scale(1.35);opacity:0;}}
+  .hero-art{position:relative;width:100%;display:flex;justify-content:center;}
+  .hero-art svg{width:100%;height:auto;max-height:600px;display:block;overflow:visible;}
 
   .hero-marquee{position:absolute;bottom:0;left:0;width:100%;z-index:4;border-top:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.4);backdrop-filter:blur(6px);overflow:hidden;padding:15px 0;}
   .hero-marquee .track{display:flex;width:max-content;animation:marquee 30s linear infinite;}
   .hero-marquee .set{display:flex;align-items:center;gap:22px;padding-right:22px;}
   .hero-marquee .set span{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);}
-  .hero-marquee .set i{color:var(--red);font-style:normal;}
+  .hero-marquee .set i{color:rgba(255,255,255,.3);font-style:normal;}
   @keyframes marquee{to{transform:translateX(-50%);}}
 
-  @media(max-width:760px){
-    .hero-content{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:22px;padding-bottom:112px;}
-    .hero-demo{flex-direction:row;align-self:flex-start;}
-    .demo-orb{width:58px;height:58px;}
-    .demo-orb svg{width:22px;height:22px;}
-    .hero-top{top:76px;}
-    .hero-top .wrap2{font-size:10.5px;gap:8px;}
-    .hero h1{font-size:clamp(34px,9vw,52px);}
-    .hero-stats{gap:22px;}
-    .hero-stats b{font-size:19px;}
+  @media(max-width:900px){
+    .hero-inner{grid-template-columns:1fr;gap:6px;padding:108px 20px 92px;}
+    .hero-art{order:-1;max-width:440px;margin:0 auto 6px;}
+    .hero-art svg{max-height:330px;}
+    .hero h1{font-size:clamp(34px,8.5vw,52px);}
+    .hero-grid-bg{background-size:26px 26px;}
+  }
+  @media(max-width:520px){
+    .hero-stats{gap:20px;}
+    .hero-stats b{font-size:18px;}
   }
 
   /* ============ ABOUT ============ */
@@ -212,8 +205,8 @@
   .badge-photo{aspect-ratio:3/4;border-radius:13px;overflow:hidden;background:linear-gradient(150deg,#1d1d22,#2a2a32);display:flex;align-items:center;justify-content:center;position:relative;}
   .badge-photo .mono{font-family:var(--display);font-weight:700;font-size:84px;color:#fff;letter-spacing:-.04em;}
   .badge-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;}
-  .badge-photo .tag{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);padding:10px 14px;}
-  .badge-photo .tag b{font-family:var(--display);font-size:15px;display:block;}
+  .badge-photo .tag{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,.45));backdrop-filter:blur(3px);padding:18px 14px 11px;}
+  .badge-photo .tag b{font-family:var(--display);font-size:15px;display:block;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);}
   .badge-photo .tag em{font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--red);text-transform:uppercase;}
 
   .about-body{flex:1;position:relative;z-index:2;color:#fff;}
@@ -222,8 +215,8 @@
   .about-body .lead b{color:#000;}
   .about-body .secondary{font-size:15px;line-height:1.7;max-width:600px;color:#ffe3e3;margin:0 0 36px;font-weight:500;}
   .chips{display:flex;flex-wrap:wrap;gap:10px;}
-  .chip{font-family:var(--mono);font-size:13px;padding:9px 16px;border-radius:999px;background:rgba(0,0,0,.85);color:#fff;font-weight:500;transition:transform .25s,background .25s;}
-  .chip:hover{transform:translateY(-3px);background:#000;}
+  .chip{font-family:var(--mono);font-size:13px;padding:9px 16px;border-radius:999px;background:#15151a;border:1px solid #2a2a32;color:#e8e8ea;font-weight:500;transition:transform .25s,background .25s,border-color .25s;}
+  .chip:hover{transform:translateY(-3px);background:rgba(255,42,42,.16);border-color:var(--red);}
 
   .tear{position:absolute;bottom:-1px;left:0;width:100%;line-height:0;z-index:3;}
   .tear svg{width:100%;height:70px;fill:#fff;}
@@ -320,6 +313,22 @@
     .proc-stage{margin-top:40px;}
   }
 
+  /* ============ SKILLS ============ */
+  .skills{background:linear-gradient(180deg,#0c0c0e 0%,#0a0a0c 100%);color:#fff;padding:110px 0 120px;position:relative;overflow:hidden;}
+  .skills::after{content:"";position:absolute;top:8%;right:-6%;width:42%;height:72%;background:radial-gradient(circle,rgba(255,42,42,.13),transparent 66%);pointer-events:none;}
+  .sk-head{max-width:var(--maxw);margin:0 auto 54px;padding:0 24px;position:relative;z-index:1;}
+  .skills .eyebrow{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;border:1px solid #2a2a32;border-radius:999px;padding:7px 16px;color:#b6b6c0;background:rgba(255,255,255,.02);margin-bottom:22px;}
+  .sk-head h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,5vw,54px);letter-spacing:-.03em;line-height:1.05;margin:0 0 16px;color:#fff;}
+  .sk-head p{max-width:520px;color:rgba(255,255,255,.6);font-size:16px;line-height:1.6;margin:0;font-weight:500;}
+  .skills-grid{max-width:var(--maxw);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(2,1fr);gap:22px;position:relative;z-index:1;}
+  .skill-cat{background:#0e0e12;border:1px solid #1e1e26;border-radius:22px;padding:30px;transition:border-color .3s,transform .3s;}
+  .skill-cat:hover{border-color:#33333d;transform:translateY(-4px);}
+  .sc-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+  .sc-head .sc-num{font-family:var(--mono);font-size:12px;color:var(--red);font-weight:500;}
+  .sc-head h3{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em;color:#fff;margin:0;}
+  .skill-cat .chips{display:flex;flex-wrap:wrap;gap:9px;}
+  @media(max-width:760px){ .skills-grid{grid-template-columns:1fr;} .skill-cat{padding:24px;} }
+
   /* ============ CONTACT ============ */
   .contact{background:var(--ink);position:relative;min-height:100vh;display:flex;align-items:flex-end;border-top:1px solid #1c1c1c;overflow:hidden;padding-top:120px;}
   .contact-bg{position:absolute;top:0;left:0;width:100%;display:flex;justify-content:center;pointer-events:none;z-index:0;padding-top:40px;will-change:transform;}
@@ -379,7 +388,7 @@
   #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:95;background:linear-gradient(90deg,var(--red),#ff8a5a);box-shadow:0 0 14px rgba(255,42,42,.7);transition:width .08s linear;}
 
   /* hero headline halo + live eyebrow dot */
-  .hero h1 .grad{text-shadow:0 0 30px rgba(255,42,42,.22);}
+  .hero h1 .grad{text-shadow:0 0 30px rgba(255,255,255,.10);}
   .hero-eyebrow{display:inline-flex;align-items:center;gap:11px;}
   .hero-eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:pulse2 1.6s infinite;}
 
@@ -416,6 +425,7 @@
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#process">Process</a>
+      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </div>
     <a href="#contact" class="cta-hire">Hire Me</a>
@@ -429,6 +439,7 @@
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#process">Process</a>
+      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
       <a href="#contact" class="mm-cta">Hire Me</a>
     </div>
@@ -438,39 +449,77 @@
 <!-- ============ HERO ============ -->
 <header class="hero" id="home">
   <div class="hero-aura"></div>
-  <canvas id="net"></canvas>
-
-  <div class="hero-top">
-    <div class="wrap2">
-      <span class="dot-live"></span> Open to AI / ML roles
-      <span class="sep">·</span> <b>Based in India</b>
-      <span class="sep">·</span> <span id="clock">--:--</span> IST
-    </div>
-  </div>
-
-  <div class="hero-content">
-    <div>
-      <div class="hero-eyebrow" data-reveal>Multi-agent systems · RAG · LLM orchestration</div>
-      <h1 data-reveal data-delay="1">Hi, I'm an<br><span class="grad">AI / ML Engineer</span></h1>
-      <p class="sub" data-reveal data-delay="2">I design and ship production AI systems — agentic pipelines, retrieval-augmented LLMs, and computer-vision models — built to be grounded, observable, and actually deployable.</p>
-      <div class="hero-btns" data-reveal data-delay="3">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-left" data-reveal>
+      <div class="h-status"><span class="dot-live"></span> Open to AI / ML roles <b>·</b> Based in India <b>·</b> <span id="clock">--:--</span> IST</div>
+      <div class="hero-eyebrow">Multi-agent systems · RAG · LLM orchestration</div>
+      <h1>Hi, I'm an<br><span class="grad">AI / ML Engineer</span></h1>
+      <p class="sub">I design and ship production AI systems — agentic pipelines, retrieval-augmented LLMs, and computer-vision models — built to be grounded, observable, and actually deployable.</p>
+      <div class="hero-btns">
         <a href="#projects" class="btn btn-solid">View Projects</a>
         <a href="#contact" class="btn btn-glass">Contact Me</a>
+        <a href="https://equity-research-swarm.onrender.com" target="_blank" rel="noopener" class="btn btn-demo"><span class="pl"></span> Live demo · VERITAS</a>
       </div>
-      <div class="hero-stats" data-reveal data-delay="3">
+      <div class="hero-stats">
         <div><b>Top&nbsp;<em>30</em></b><span>of 1,500+ · Zelestra × AWS</span></div>
-        <div><b><em>4</em>-agent</b><span>RAG system, in production</span></div>
-        <div><b><em>92%</em></b><span>PCB defect detection · CV</span></div>
+        <div><b><em>4</em>-agent</b><span>RAG, in production</span></div>
+        <div><b><em>92%</em></b><span>PCB defect · CV</span></div>
       </div>
     </div>
-    <a class="hero-demo" href="https://equity-research-swarm.onrender.com" target="_blank" rel="noopener" data-reveal data-delay="3">
-      <div class="demo-orb">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-      </div>
-      <span class="demo-label">Live demo · VERITAS</span>
-    </a>
-  </div>
+    <div class="hero-art" data-reveal data-delay="1">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 720 540" >
+<style>.floaty{animation:cardfloat 4.2s ease-in-out infinite;transform-box:fill-box;}@keyframes cardfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@media(prefers-reduced-motion:reduce){.floaty{animation:none}}</style><defs>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".10"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<linearGradient id="imgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d2d2da"/><stop offset="100%" stop-color="#7e7e88"/></linearGradient>
+</defs>
 
+<ellipse cx="360" cy="500" rx="250" ry="62" fill="url(#glow)"/>
+<polygon points="199.00,392.00 360.00,472.50 360.00,454.58 199.00,374.08" fill="#16161c" /><polygon points="521.00,392.00 360.00,472.50 360.00,454.58 521.00,374.08" fill="#101015" /><polygon points="360.00,293.58 521.00,374.08 360.00,454.58 199.00,374.08" fill="#23232c" />
+<line x1="199.0" y1="374.1" x2="360.0" y2="454.6" stroke="#ffffff" stroke-width="1.3" opacity=".30"/>
+<polygon points="348.50,385.85 360.00,391.60 360.00,327.60 348.50,321.85" fill="#101015" /><polygon points="371.50,385.85 360.00,391.60 360.00,327.60 371.50,321.85" fill="#0b0b0f" /><polygon points="360.00,316.10 371.50,321.85 360.00,327.60 348.50,321.85" fill="#1a1a20" />
+<polygon points="488.80,456.00 500.30,461.75 500.30,397.75 488.80,392.00" fill="#101015" /><polygon points="511.80,456.00 500.30,461.75 500.30,397.75 511.80,392.00" fill="#0b0b0f" /><polygon points="500.30,386.25 511.80,392.00 500.30,397.75 488.80,392.00" fill="#1a1a20" />
+<polygon points="208.20,456.00 219.70,461.75 219.70,397.75 208.20,392.00" fill="#101015" /><polygon points="231.20,456.00 219.70,461.75 219.70,397.75 231.20,392.00" fill="#0b0b0f" /><polygon points="219.70,386.25 231.20,392.00 219.70,397.75 208.20,392.00" fill="#1a1a20" />
+<polygon points="348.50,526.15 360.00,531.90 360.00,467.90 348.50,462.15" fill="#101015" /><polygon points="371.50,526.15 360.00,531.90 360.00,467.90 371.50,462.15" fill="#0b0b0f" /><polygon points="360.00,456.40 371.50,462.15 360.00,467.90 348.50,462.15" fill="#1a1a20" />
+<polygon points="325.50,353.38 341.60,361.43 341.60,346.07 325.50,338.02" fill="#202028" /><polygon points="353.10,355.68 341.60,361.43 341.60,346.07 353.10,340.32" fill="#15151b" /><polygon points="337.00,332.27 353.10,340.32 341.60,346.07 325.50,338.02" fill="#34343e" />
+<polygon points="307.10,351.08 348.50,371.78 348.50,365.38 307.10,344.68" fill="#24242c" /><polygon points="376.10,357.98 348.50,371.78 348.50,365.38 376.10,351.58" fill="#17171d" /><polygon points="334.70,330.88 376.10,351.58 348.50,365.38 307.10,344.68" fill="#3a3a44" />
+<polygon points="303.65,335.15 386.45,376.55 386.45,317.66 303.65,276.26" fill="#1c1c24" /><polygon points="394.50,372.52 386.45,376.55 386.45,317.66 394.50,313.64" fill="#121218" /><polygon points="311.70,272.24 394.50,313.64 386.45,317.66 303.65,276.26" fill="#2c2c36" />
+<polygon points="308.62,331.74 381.48,368.17 381.48,321.07 308.62,284.64" fill="#0b0b12" stroke="#000" stroke-width="0.5"/>
+<polygon points="308.62,291.70 381.48,328.13 381.48,321.07 308.62,284.64" fill="#15151f" />
+<circle cx="313.6" cy="290.7" r="2.4" fill="#c8c8d2"/>
+<line x1="321.9" y1="326.6" x2="340.9" y2="321.4" stroke="#b6b6c2" stroke-width="1.4" opacity=".85"/>
+<line x1="340.9" y1="321.4" x2="358.3" y2="344.8" stroke="#b6b6c2" stroke-width="1.4" opacity=".85"/>
+<line x1="340.9" y1="321.4" x2="369.9" y2="334.1" stroke="#b6b6c2" stroke-width="1.4" opacity=".85"/>
+<line x1="358.3" y1="344.8" x2="369.9" y2="334.1" stroke="#b6b6c2" stroke-width="1.4" opacity=".85"/>
+<circle cx="321.9" cy="326.6" r="3.4" fill="#cfcfd8"/>
+<circle cx="321.9" cy="326.6" r="1.4" fill="#fff"/>
+<circle cx="340.9" cy="321.4" r="3.4" fill="#cfcfd8"/>
+<circle cx="340.9" cy="321.4" r="1.4" fill="#fff"/>
+<circle cx="358.3" cy="344.8" r="3.4" fill="#cfcfd8"/>
+<circle cx="358.3" cy="344.8" r="1.4" fill="#fff"/>
+<circle cx="369.9" cy="334.1" r="3.4" fill="#cfcfd8"/>
+<circle cx="369.9" cy="334.1" r="1.4" fill="#fff"/>
+<polygon points="293.30,393.63 350.80,422.38 350.80,417.90 293.30,389.15" fill="#1b1b22" /><polygon points="373.80,410.88 350.80,422.38 350.80,417.90 373.80,406.40" fill="#121218" /><polygon points="316.30,377.65 373.80,406.40 350.80,417.90 293.30,389.15" fill="#2a2a33" />
+<polygon points="392.20,387.88 440.50,412.03 440.50,407.55 392.20,383.40" fill="#212129" /><polygon points="475.00,394.78 440.50,412.03 440.50,407.55 475.00,390.30" fill="#16161c" /><polygon points="426.70,366.15 475.00,390.30 440.50,407.55 392.20,383.40" fill="#33333d" />
+<polygon points="421.52,368.74 469.82,392.89 469.82,357.05 421.52,332.90" fill="#1c1c24" /><polygon points="475.00,390.30 469.82,392.89 469.82,357.05 475.00,354.46" fill="#121218" /><polygon points="426.70,330.31 475.00,354.46 469.82,357.05 421.52,332.90" fill="#2c2c36" />
+<polygon points="425.39,366.37 465.96,386.65 465.96,358.70 425.39,338.41" fill="#0b0b12" />
+<line x1="429.3" y1="361.8" x2="451.5" y2="373.0" stroke="#9a9aa6" stroke-width="1.2" opacity=".75"/>
+<line x1="429.3" y1="354.7" x2="461.1" y2="370.6" stroke="#9a9aa6" stroke-width="1.2" opacity=".75"/>
+<line x1="429.3" y1="347.5" x2="451.5" y2="358.6" stroke="#9a9aa6" stroke-width="1.2" opacity=".75"/>
+<polygon points="233.50,368.33 251.90,377.53 251.90,354.49 233.50,345.29" fill="#24242b" /><polygon points="270.30,368.33 251.90,377.53 251.90,354.49 270.30,345.29" fill="#181820" /><polygon points="251.90,336.09 270.30,345.29 251.90,354.49 233.50,345.29" fill="#34343d" />
+<path d="M247.3 343.0 q -13 -30 4 -42 q 13 16 -4 42 z" fill="#4a6650"/>
+<path d="M253.3 343.0 q 15 -28 0 -46 q -15 17 0 46 z" fill="#3c5644"/>
+<path d="M255.3 344.5 q -13 -30 4 -42 q 13 16 -4 42 z" fill="#4a6650"/>
+<path d="M261.3 344.5 q 15 -28 0 -46 q -15 17 0 46 z" fill="#3c5644"/>
+<path d="M251.9 346.6 q -13 -30 4 -42 q 13 16 -4 42 z" fill="#4a6650"/>
+<path d="M257.9 346.6 q 15 -28 0 -46 q -15 17 0 46 z" fill="#3c5644"/>
+<polygon points="333.55,410.31 346.20,416.63 346.20,399.99 333.55,393.67" fill="#bdbdc6" /><polygon points="358.85,410.30 346.20,416.63 346.20,399.99 358.85,393.66" fill="#9a9aa3" /><polygon points="346.20,387.34 358.85,393.66 346.20,399.99 333.55,393.67" fill="#d9d9df" />
+<g transform="translate(236,150) rotate(-8)"><g class="floaty" style="animation-delay:1.17s"><rect x="-39.0" y="-41.0" width="86" height="104" rx="12" fill="#000" opacity=".34"/><rect x="-43.0" y="-52.0" width="86" height="104" rx="11" fill="#f4f4f7"/><rect x="-34.0" y="-43.0" width="68" height="52.0" rx="6" fill="url(#imgg)"/><rect x="-34.0" y="10.4" width="56" height="6" rx="3" fill="#d7d7de"/><rect x="-34.0" y="22.4" width="38" height="6" rx="3" fill="#e4e4ea"/></g></g>
+<g transform="translate(482,170) rotate(8)"><g class="floaty" style="animation-delay:0.08s"><rect x="-42.0" y="-43.0" width="92" height="108" rx="12" fill="#000" opacity=".34"/><rect x="-46.0" y="-54.0" width="92" height="108" rx="11" fill="#f4f4f7"/><circle cx="0" cy="-12.959999999999999" r="21.6" fill="#23232b"/><path d="M-6.4799999999999995 -21.6 L12.959999999999999 -12.959999999999999 L-6.4799999999999995 -4.32 Z" fill="#fff"/><rect x="-36.0" y="15.120000000000001" width="66" height="6" rx="3" fill="#d7d7de"/><rect x="-36.0" y="27.12" width="48" height="6" rx="3" fill="#e4e4ea"/></g></g>
+<g transform="translate(360,108) rotate(-2)"><g class="floaty" style="animation-delay:2.25s"><rect x="-45.0" y="-32.0" width="98" height="86" rx="12" fill="#000" opacity=".34"/><rect x="-49.0" y="-43.0" width="98" height="86" rx="11" fill="#f4f4f7"/><rect x="-39.0" y="-33.0" width="48" height="6" rx="3" fill="#d7d7de"/><rect x="-37.0" y="17.0" width="9" height="14" rx="2" fill="#3b3b46"/><rect x="-23.0" y="7.0" width="9" height="24" rx="2" fill="#3b3b46"/><rect x="-9.0" y="13.0" width="9" height="18" rx="2" fill="#3b3b46"/><rect x="5.0" y="1.0" width="9" height="30" rx="2" fill="#3b3b46"/><rect x="19.0" y="9.0" width="9" height="22" rx="2" fill="#3b3b46"/></g></g>
+</svg>
+    </div>
+  </div>
   <div class="hero-marquee" aria-hidden="true">
     <div class="track">
       <div class="set"><span>Python</span><i>·</i><span>LangGraph</span><i>·</i><span>LangChain</span><i>·</i><span>FastAPI</span><i>·</i><span>RAG</span><i>·</i><span>Docker</span><i>·</i><span>AWS</span><i>·</i><span>YOLO</span><i>·</i><span>Computer Vision</span><i>·</i><span>SSE Streaming</span><i>·</i><span>SQL</span><i>·</i></div>
@@ -497,8 +546,8 @@
     </div>
     <div class="about-body">
       <h2 data-reveal="right">Hello!</h2>
-      <p class="lead" data-reveal="right" data-delay="1">I'm <b>Chaitanya</b>, a Computer Science engineer from VIT Bhopal who builds AI systems that hold up in production — not just in a notebook.</p>
-      <p class="secondary" data-reveal="right" data-delay="2">My focus is multi-agent orchestration, RAG pipelines, and LLM applications, with a strong base in computer vision. I care about systems that stay grounded in their sources, surface their own uncertainty, and run reliably under real-world constraints. Ranked top 30 of 1,500+ teams at the Zelestra × AWS ML Ascend Challenge 2025.</p>
+      <p class="lead" data-reveal="right" data-delay="1">I'm <b>Chaitanya</b> — a Computer Science engineer from VIT Bhopal who loves turning AI ideas into real, working systems that hold up well outside the notebook.</p>
+      <p class="secondary" data-reveal="right" data-delay="2">I work across the AI stack, from LLM applications and retrieval pipelines to computer vision, and I care about building things that stay grounded, handle uncertainty, and run reliably in the real world. My keenest interest is in AI engineering and the agentic frontier — AI agents, voice agents, and the kind of software that can reason and act on its own — and I'm always chasing the next thing to build. Ranked top 30 of 1,500+ teams at the Zelestra × AWS ML Ascend Challenge 2025.</p>
       <div class="chips" data-reveal="right" data-delay="3">
         <span class="chip">Python</span>
         <span class="chip">LangGraph</span>
@@ -639,6 +688,33 @@
   </div>
 </section>
 
+<!-- ============ SKILLS ============ -->
+<section class="skills" id="skills">
+  <div class="sk-head">
+    <span class="eyebrow" data-reveal>Toolkit</span>
+    <h2 data-reveal data-delay="1">The stack I build with.</h2>
+    <p data-reveal data-delay="2">From agent orchestration down to the model and the metal — the tools I reach for to ship grounded, production-ready AI.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-cat" data-reveal>
+      <div class="sc-head"><span class="sc-num">01</span><h3>Languages &amp; Core</h3></div>
+      <div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">SQL</span><span class="chip">JavaScript</span><span class="chip">React JS</span><span class="chip">HTML / CSS</span></div>
+    </div>
+    <div class="skill-cat" data-reveal data-delay="1">
+      <div class="sc-head"><span class="sc-num">02</span><h3>Agentic AI &amp; LLMs</h3></div>
+      <div class="chips"><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">RAG</span><span class="chip">Multi-agent systems</span><span class="chip">FastAPI</span><span class="chip">SSE streaming</span><span class="chip">ChromaDB</span><span class="chip">Llama 3.2</span><span class="chip">Prompt engineering</span></div>
+    </div>
+    <div class="skill-cat" data-reveal data-delay="1">
+      <div class="sc-head"><span class="sc-num">03</span><h3>Machine Learning &amp; CV</h3></div>
+      <div class="chips"><span class="chip">PyTorch</span><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">CNNs</span><span class="chip">XGBoost</span><span class="chip">LightGBM</span><span class="chip">scikit-learn</span><span class="chip">EasyOCR</span></div>
+    </div>
+    <div class="skill-cat" data-reveal data-delay="2">
+      <div class="sc-head"><span class="sc-num">04</span><h3>Tooling &amp; Infra</h3></div>
+      <div class="chips"><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">Git</span><span class="chip">three.js</span><span class="chip">Postman</span><span class="chip">Selenium</span><span class="chip">Playwright</span><span class="chip">AI IDEs</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CONTACT ============ -->
 <section class="contact" id="contact">
   <div class="contact-bg" id="contactBg"><span>Contact</span></div>
@@ -665,7 +741,7 @@
             <svg viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C18.3 4.7 19.3 5 19.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
             github.com/Riishii21
           </a>
-          <a href="https://www.linkedin.com/in/chollangi-chaitanya/" target="_blank" rel="noopener">
+          <a href="https://linkedin.com/in/chollangi-chaitanya" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8h4V24h-4V8zM8 8h3.8v2.2h.1c.5-1 1.8-2.2 3.8-2.2 4 0 4.8 2.6 4.8 6V24h-4v-7.1c0-1.7 0-3.8-2.3-3.8s-2.7 1.8-2.7 3.7V24H8V8z"/></svg>
             LinkedIn
           </a>
@@ -838,119 +914,6 @@
     reveals.forEach(function(el){ el.classList.add("in"); });
   }
 
-  /* ---- Hero neural-network canvas (live, cursor-driven) ---- */
-  (function(){
-    var c = document.getElementById("net");
-    if(!c || reduce) return;
-    var ctx = c.getContext("2d");
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var W, H, nodes;
-    var tmx = null, tmy = null;   // raw target pointer
-    var mx = 0, my = 0;           // eased pointer
-    var hasMouse = false;
-
-    function size(){
-      W = c.clientWidth; H = c.clientHeight;
-      c.width = W*dpr; c.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-      var count = Math.min(120, Math.floor(W*H/10000));
-      nodes = [];
-      for(var i=0;i<count;i++){
-        nodes.push({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.4, vy:(Math.random()-.5)*.4});
-      }
-      mx = W/2; my = H/2;
-    }
-    function step(){
-      // ease pointer toward target (or recenter when absent) for smooth trailing
-      var tx = (tmx===null ? W/2 : tmx), ty = (tmy===null ? H/2 : tmy);
-      mx += (tx-mx)*0.12; my += (ty-my)*0.12;
-      // whole-field parallax glide
-      var ox = (mx - W/2) * 0.045, oy = (my - H/2) * 0.045;
-
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-      ctx.clearRect(0,0,W,H);
-      ctx.save();
-      ctx.translate(ox, oy);
-      ctx.globalCompositeOperation = 'lighter';
-
-      var i,j,n;
-      for(i=0;i<nodes.length;i++){
-        n=nodes[i];
-        if(hasMouse){
-          var mdx=mx-n.x, mdy=my-n.y, md=Math.sqrt(mdx*mdx+mdy*mdy)||1;
-          if(md<240){ var f=(1-md/240)*0.06; n.vx+=(mdx/md)*f; n.vy+=(mdy/md)*f; }
-        }
-        n.vx*=0.97; n.vy*=0.97;
-        var sp=Math.sqrt(n.vx*n.vx+n.vy*n.vy);
-        if(sp>1.6){ n.vx*=1.6/sp; n.vy*=1.6/sp; }
-        n.x+=n.vx; n.y+=n.vy;
-        if(n.x<0||n.x>W) n.vx*=-1;
-        if(n.y<0||n.y>H) n.vy*=-1;
-      }
-      // node-to-node links
-      for(i=0;i<nodes.length;i++){
-        for(j=i+1;j<nodes.length;j++){
-          var a=nodes[i], b=nodes[j];
-          var dx=a.x-b.x, dy=a.y-b.y, d=Math.sqrt(dx*dx+dy*dy);
-          if(d<150){
-            var o=(1-d/150);
-            ctx.strokeStyle="rgba(255,"+(60+(o*120|0))+","+(60+(o*90|0))+","+(o*0.6).toFixed(3)+")";
-            ctx.lineWidth=0.8;
-            ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
-          }
-        }
-      }
-      // beams to cursor
-      if(hasMouse){
-        for(i=0;i<nodes.length;i++){
-          n=nodes[i];
-          var ddx=n.x-mx, ddy=n.y-my, dd=Math.sqrt(ddx*ddx+ddy*ddy);
-          if(dd<260){
-            var op=(1-dd/260);
-            ctx.strokeStyle="rgba(255,140,120,"+(op*0.95).toFixed(3)+")";
-            ctx.lineWidth=0.6+op*1.5;
-            ctx.beginPath(); ctx.moveTo(n.x,n.y); ctx.lineTo(mx,my); ctx.stroke();
-          }
-        }
-      }
-      // nodes (nearby ones brighten + swell)
-      for(i=0;i<nodes.length;i++){
-        n=nodes[i];
-        var near=0;
-        if(hasMouse){ var e1=n.x-mx, e2=n.y-my, ed=Math.sqrt(e1*e1+e2*e2); if(ed<260) near=(1-ed/260); }
-        ctx.fillStyle="rgba(255,60,60,"+(0.12+near*0.28).toFixed(3)+")";
-        ctx.beginPath(); ctx.arc(n.x,n.y,5+near*6,0,Math.PI*2); ctx.fill();
-        ctx.fillStyle="rgba(255,255,255,"+(0.85+near*0.15).toFixed(3)+")";
-        ctx.beginPath(); ctx.arc(n.x,n.y,1.5+near*1.4,0,Math.PI*2); ctx.fill();
-      }
-      // glowing cursor node
-      if(hasMouse){
-        ctx.fillStyle="rgba(255,42,42,0.22)";
-        ctx.beginPath(); ctx.arc(mx,my,16,0,Math.PI*2); ctx.fill();
-        ctx.fillStyle="rgba(255,140,120,0.95)";
-        ctx.beginPath(); ctx.arc(mx,my,2.6,0,Math.PI*2); ctx.fill();
-      }
-      ctx.restore();
-      ctx.globalCompositeOperation = 'source-over';
-      requestAnimationFrame(step);
-    }
-    function inside(r,x,y){ return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom; }
-    window.addEventListener("mousemove", function(e){
-      var r=c.getBoundingClientRect();
-      if(inside(r,e.clientX,e.clientY)){ tmx=e.clientX-r.left; tmy=e.clientY-r.top; hasMouse=true; }
-      else { hasMouse=false; tmx=null; tmy=null; }
-    }, {passive:true});
-    window.addEventListener("touchmove", function(e){
-      var t=e.touches[0]; if(!t) return;
-      var r=c.getBoundingClientRect();
-      if(t.clientY<=r.bottom){ tmx=t.clientX-r.left; tmy=t.clientY-r.top; hasMouse=true; }
-      else { hasMouse=false; }
-    }, {passive:true});
-    c.addEventListener("mouseleave", function(){ hasMouse=false; tmx=null; tmy=null; });
-    size(); step();
-    var rt;
-    window.addEventListener("resize", function(){ clearTimeout(rt); rt=setTimeout(size,200); });
-  })();
-
   /* ---- Hero IST clock ---- */
   (function(){
     var el = document.getElementById("clock");
@@ -1014,7 +977,7 @@
   if(form){
     form.addEventListener("submit", function(e){
       e.preventDefault();
-      var TO = "chollangichaitanya04@gmail.com"; // 
+      var TO = "chollangichaitanya04@gmail.com"; // <-- replace with your real email
       var name = document.getElementById("cName").value.trim();
       var email = document.getElementById("cEmail").value.trim();
       var subject = document.getElementById("cSubject").value.trim() || ("Portfolio enquiry from " + (name||"someone"));
